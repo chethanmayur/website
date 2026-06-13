@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BlacK MC</title>
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="logo" href="index.html">BlacK's Website</a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a class="active" href="minecraft.html">Minecraft</a>
+            </nav>
+        </header>
+
+        <main class="page">
+            <div class="minecraft-layout">
+                <section class="section narrow">
+                    <p class="eyebrow"></p>
+                    <h1>BlacK MC</h1>
+                    <p class="intro">
+                        A chill minecraft SMP with good vibes only. Build
+                        whatever you want, grind to your heart's content, and
+                        hang out with the community. We're keeping things fair,
+                        drama-free, and fun for everyone.
+                        <br />
+                        Touch grass later—there are bases to build.
+                        <br />
+                        <br />
+                        Use the Address below to join!!!
+                        <br />
+                        Reach out to
+                        <a
+                            class="text-link"
+                            href="https://discordapp.com/users/1033046935566827630"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >BlacK</a
+                        >
+                        on discord for any questions or support.
+                    </p>
+                    <div class="actions link-actions">
+                        <a
+                            class="button"
+                            href="https://map.blackmc.online/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg
+                                class="button-icon"
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M14.1 6 9.9 18" />
+                                <path
+                                    d="M4 6v14l5.9-2 4.2 2L20 18V4l-5.9 2-4.2-2L4 6Z"
+                                />
+                            </svg>
+                            Map
+                        </a>
+                        <div class="copy-link" aria-label="Copy map link">
+                            <input
+                                id="map-link"
+                                type="text"
+                                value="minecraft.blackmc.online"
+                                readonly
+                                aria-label="Map link"
+                            />
+                            <button
+                                class="copy-button"
+                                type="button"
+                                aria-label="Copy map link"
+                                data-copy-target="map-link"
+                                data-copy-status="map-copy-status"
+                            >
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="9"
+                                        y="9"
+                                        width="13"
+                                        height="13"
+                                        rx="2"
+                                    />
+                                    <path
+                                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                        <span
+                            class="copy-status"
+                            id="map-copy-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        >
+                            copied!!
+                        </span>
+                    </div>
+                </section>
+
+                <aside class="rules-panel" aria-labelledby="rules-title">
+                    <p class="eyebrow2">SERVER RULES</p>
+                    <h2 id="rules-title"></h2>
+                    <ul class="rules-list">
+                        <li>Be respectful. No harassment or hate speech.</li>
+                        <li>No griefing or stealing.</li>
+                        <li>
+                            No cheating of any kind (hacks/mods, exploits, dupe
+                            glitches, etc.).
+                        </li>
+                        <li>
+                            No killing other players or pets without consent.
+                        </li>
+                        <li>No spamming or advertising in chat.</li>
+                        <li>
+                            Ask players for permission before using their items
+                            or farms.
+                        </li>
+                        <li>
+                            Build bases close to spawn to encourage
+                            socialization.
+                        </li>
+                        <li>
+                            The server owner has the final say on all rules.
+                        </li>
+                        <li>Contact BlacK on discord for whitelisting.</li>
+                    </ul>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; BlacK</p>
+        </footer>
+
+        <script>
+            document
+                .querySelectorAll("[data-copy-target]")
+                .forEach((button) => {
+                    button.addEventListener("click", async () => {
+                        const input = document.getElementById(
+                            button.dataset.copyTarget,
+                        );
+                        const status = document.getElementById(
+                            button.dataset.copyStatus,
+                        );
+
+                        if (!input) {
+                            return;
+                        }
+
+                        try {
+                            if (navigator.clipboard) {
+                                await navigator.clipboard.writeText(
+                                    input.value,
+                                );
+                            } else {
+                                input.select();
+                                if (!document.execCommand("copy")) {
+                                    throw new Error("Copy failed");
+                                }
+                                input.blur();
+                            }
+
+                            if (status) {
+                                status.hidden = false;
+                                status.classList.add("is-visible");
+
+                                clearTimeout(status.copyTimeout);
+                                status.copyTimeout = setTimeout(() => {
+                                    status.classList.remove("is-visible");
+                                    status.hidden = true;
+                                }, 1600);
+                            }
+                        } catch {
+                            input.select();
+                            if (document.execCommand("copy") && status) {
+                                status.hidden = false;
+                                status.classList.add("is-visible");
+
+                                clearTimeout(status.copyTimeout);
+                                status.copyTimeout = setTimeout(() => {
+                                    status.classList.remove("is-visible");
+                                    status.hidden = true;
+                                }, 1600);
+                            }
+                            input.blur();
+                        }
+                    });
+                });
+        </script>
+    </body>
+</html>
