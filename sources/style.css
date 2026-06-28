@@ -294,6 +294,36 @@ h2 {
     color: var(--text);
 }
 
+.download-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 36px;
+}
+
+.download-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+.download-item h2 {
+    margin-bottom: 6px;
+}
+
+.download-item p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.download-actions {
+    margin-top: 28px;
+}
+
 .list {
     display: grid;
     gap: 1px;
@@ -385,6 +415,11 @@ h2 {
 
     .copy-status {
         align-self: flex-start;
+    }
+
+    .download-item {
+        align-items: stretch;
+        flex-direction: column;
     }
 
     .button {
